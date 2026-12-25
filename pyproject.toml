@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-universal-outpainting"
+version = "1.0.0"
+description = "Intelligent, fully local 16:9 outpainting for ComfyUI with automatic scene analysis, subject completion, original detail preservation and seamless background extension."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = ["numpy", "Pillow>=9.1"]
+
+[project.urls]
+Repository = "https://github.com/centpede/ComfyUI-Universal-Outpainting"
+
+[tool.comfy]
+DisplayName = "Universal Outpainting"

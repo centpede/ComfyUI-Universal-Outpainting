@@ -1,0 +1,2336 @@
+{
+  "id": "f069b901-d0d7-5921-8bf3-9fe8443f2c66",
+  "revision": 0,
+  "last_node_id": 90,
+  "last_link_id": 69,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        360,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35",
+      "title": "01  /  Load Image"
+    },
+    {
+      "id": 3,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        620
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "z_image_turbo_bf16.safetensors",
+        "default"
+      ],
+      "title": "03  /  Diffusion Model"
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        870
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7,
+            27,
+            47
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "lumina2",
+        "default"
+      ],
+      "title": "03  /  Text Encoder"
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        410,
+        870
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            11,
+            16,
+            24,
+            31,
+            36,
+            44,
+            51,
+            56,
+            64
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "title": "03  /  VAE"
+    },
+    {
+      "id": 39,
+      "type": "ModelPatchLoader",
+      "pos": [
+        0,
+        1130
+      ],
+      "size": [
+        720,
+        100
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL_PATCH",
+          "type": "MODEL_PATCH",
+          "links": [
+            15,
+            35,
+            55
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelPatchLoader"
+      },
+      "widgets_values": [
+        "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2601-8steps.safetensors"
+      ],
+      "title": "03  /  ControlNet Patch"
+    },
+    {
+      "id": 2,
+      "type": "UniversalOutpaintAnalysis",
+      "pos": [
+        410,
+        0
+      ],
+      "size": [
+        355,
+        465
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plan",
+          "type": "UNIVERSAL_OUTPAINT_PLAN",
+          "links": [
+            3,
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Image",
+          "type": "IMAGE",
+          "links": [
+            10,
+            17
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "Mask",
+          "type": "MASK",
+          "links": [
+            13,
+            18
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "Prompt",
+          "type": "STRING",
+          "links": [
+            8
+          ],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintAnalysis"
+      },
+      "widgets_values": [
+        "qwen3.5:4b",
+        "Detect",
+        0,
+        1.0,
+        "",
+        "Automatic",
+        "Original"
+      ],
+      "title": "02  /  Image Analysis",
+      "color": "#214644",
+      "bgcolor": "#132f32"
+    },
+    {
+      "id": 6,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [
+        410,
+        620
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            14,
+            34,
+            54
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [
+        3
+      ],
+      "title": "03  /  Sampling Shift"
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            9,
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35"
+    },
+    {
+      "id": 13,
+      "type": "VAEEncode",
+      "pos": [
+        1320,
+        240
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "ZImageFunControlnet",
+      "pos": [
+        1730,
+        480
+      ],
+      "size": [
+        340,
+        205
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "model_patch",
+          "type": "MODEL_PATCH",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "inpaint_image",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ZImageFunControlnet"
+      },
+      "widgets_values": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": 12,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1730,
+        0
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        1730,
+        240
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 12
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "UniversalOutpaintSampler",
+      "pos": [
+        2160,
+        140
+      ],
+      "size": [
+        350,
+        310
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "links": [
+            26
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintSampler"
+      },
+      "widgets_values": [
+        537155,
+        "fixed",
+        8,
+        1.0,
+        "res_multistep",
+        "simple",
+        1.0
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35",
+      "title": "04  /  Subject Completion"
+    },
+    {
+      "id": 17,
+      "type": "VAEDecode",
+      "pos": [
+        2580,
+        180
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 23
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 20,
+      "type": "UniversalOutpaintEnvironment",
+      "pos": [
+        890,
+        830
+      ],
+      "size": [
+        355,
+        150
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "UNIVERSAL_OUTPAINT_PLAN",
+          "link": 3
+        },
+        {
+          "name": "first",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plan",
+          "type": "UNIVERSAL_OUTPAINT_WIDE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Image",
+          "type": "IMAGE",
+          "links": [
+            30,
+            37
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "Mask",
+          "type": "MASK",
+          "links": [
+            33,
+            38
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "Prompt",
+          "type": "STRING",
+          "links": [
+            28
+          ],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintEnvironment"
+      },
+      "widgets_values": [],
+      "title": "05  /  Environment Extension",
+      "color": "#214644",
+      "bgcolor": "#132f32"
+    },
+    {
+      "id": 21,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1320,
+        830
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 27
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29,
+            40
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35"
+    },
+    {
+      "id": 23,
+      "type": "VAEEncode",
+      "pos": [
+        1320,
+        1070
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "ZImageFunControlnet",
+      "pos": [
+        1730,
+        1310
+      ],
+      "size": [
+        340,
+        205
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 34
+        },
+        {
+          "name": "model_patch",
+          "type": "MODEL_PATCH",
+          "link": 35
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 36
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "inpaint_image",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ZImageFunControlnet"
+      },
+      "widgets_values": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": 22,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1730,
+        830
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 24,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        1730,
+        1070
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 32
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 26,
+      "type": "UniversalOutpaintSampler",
+      "pos": [
+        2160,
+        970
+      ],
+      "size": [
+        350,
+        310
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 39
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 40
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 41
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            43
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "links": [
+            46
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintSampler"
+      },
+      "widgets_values": [
+        882572,
+        "fixed",
+        8,
+        1.0,
+        "res_multistep",
+        "simple",
+        1.0
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35",
+      "title": "05  /  Environment Sampler"
+    },
+    {
+      "id": 27,
+      "type": "VAEDecode",
+      "pos": [
+        2580,
+        1010
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 43
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            45
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 30,
+      "type": "UniversalOutpaintSeamCorrection",
+      "pos": [
+        890,
+        1660
+      ],
+      "size": [
+        355,
+        150
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "wide",
+          "type": "UNIVERSAL_OUTPAINT_WIDE",
+          "link": 4
+        },
+        {
+          "name": "outer",
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "name": "timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plan",
+          "type": "UNIVERSAL_OUTPAINT_JOIN",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Image",
+          "type": "IMAGE",
+          "links": [
+            50,
+            57
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "Mask",
+          "type": "MASK",
+          "links": [
+            53,
+            58
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "Prompt",
+          "type": "STRING",
+          "links": [
+            48
+          ],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintSeamCorrection"
+      },
+      "widgets_values": [],
+      "title": "06  /  Seam Correction",
+      "color": "#214644",
+      "bgcolor": "#132f32"
+    },
+    {
+      "id": 31,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1320,
+        1660
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 47
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            49,
+            60
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35"
+    },
+    {
+      "id": 33,
+      "type": "VAEEncode",
+      "pos": [
+        1320,
+        1900
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 50
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 35,
+      "type": "ZImageFunControlnet",
+      "pos": [
+        1730,
+        2140
+      ],
+      "size": [
+        340,
+        205
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 54
+        },
+        {
+          "name": "model_patch",
+          "type": "MODEL_PATCH",
+          "link": 55
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 56
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "inpaint_image",
+          "type": "IMAGE",
+          "link": 57
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 58
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            59
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ZImageFunControlnet"
+      },
+      "widgets_values": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": 32,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1730,
+        1660
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            61
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 34,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        1730,
+        1900
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 52
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            62
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 36,
+      "type": "UniversalOutpaintSampler",
+      "pos": [
+        2160,
+        1800
+      ],
+      "size": [
+        350,
+        310
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 59
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 60
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 61
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            63
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "links": [
+            66
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintSampler"
+      },
+      "widgets_values": [
+        340267,
+        "fixed",
+        8,
+        1.0,
+        "res_multistep",
+        "simple",
+        0.55
+      ],
+      "color": "#23414b",
+      "bgcolor": "#162e35",
+      "title": "06  /  Seam Sampler"
+    },
+    {
+      "id": 37,
+      "type": "VAEDecode",
+      "pos": [
+        2580,
+        1840
+      ],
+      "size": [
+        325,
+        175
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 63
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            65
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 40,
+      "type": "UniversalOutpaintComposite",
+      "pos": [
+        3040,
+        670
+      ],
+      "size": [
+        355,
+        150
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "UNIVERSAL_OUTPAINT_PLAN",
+          "link": 5
+        },
+        {
+          "name": "joined",
+          "type": "UNIVERSAL_OUTPAINT_JOIN",
+          "link": 6
+        },
+        {
+          "name": "fixed",
+          "type": "IMAGE",
+          "link": 65
+        },
+        {
+          "name": "timing",
+          "type": "UNIVERSAL_OUTPAINT_TIME",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            69
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "Diagnostics",
+          "type": "UNIVERSAL_OUTPAINT_INFO",
+          "links": [
+            67
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintComposite"
+      },
+      "widgets_values": [],
+      "title": "07  /  Original Detail Restoration",
+      "color": "#214644",
+      "bgcolor": "#132f32"
+    },
+    {
+      "id": 41,
+      "type": "UniversalOutpaintDiagnostics",
+      "pos": [
+        3040,
+        1190
+      ],
+      "size": [
+        355,
+        150
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "info",
+          "type": "UNIVERSAL_OUTPAINT_INFO",
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            68
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UniversalOutpaintDiagnostics"
+      },
+      "widgets_values": [
+        false
+      ],
+      "title": "09  /  Diagnostics",
+      "color": "#214644",
+      "bgcolor": "#132f32"
+    },
+    {
+      "id": 90,
+      "type": "SaveImage",
+      "pos": [
+        3500,
+        540
+      ],
+      "size": [
+        640,
+        475
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 69
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "UniversalOutpainting/Result_16x9"
+      ],
+      "title": "08  /  Save Image"
+    },
+    {
+      "id": 42,
+      "type": "PreviewImage",
+      "pos": [
+        3500,
+        1240
+      ],
+      "size": [
+        820,
+        880
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 68
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "09  /  Mask and Timing Preview"
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      0,
+      20,
+      0,
+      "UNIVERSAL_OUTPAINT_PLAN"
+    ],
+    [
+      4,
+      20,
+      0,
+      30,
+      0,
+      "UNIVERSAL_OUTPAINT_WIDE"
+    ],
+    [
+      5,
+      2,
+      0,
+      40,
+      0,
+      "UNIVERSAL_OUTPAINT_PLAN"
+    ],
+    [
+      6,
+      30,
+      0,
+      40,
+      1,
+      "UNIVERSAL_OUTPAINT_JOIN"
+    ],
+    [
+      7,
+      4,
+      0,
+      11,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      2,
+      3,
+      11,
+      1,
+      "STRING"
+    ],
+    [
+      9,
+      11,
+      0,
+      12,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      2,
+      1,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      5,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      12,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      13,
+      2,
+      2,
+      14,
+      1,
+      "MASK"
+    ],
+    [
+      14,
+      6,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      39,
+      0,
+      15,
+      1,
+      "MODEL_PATCH"
+    ],
+    [
+      16,
+      5,
+      0,
+      15,
+      2,
+      "VAE"
+    ],
+    [
+      17,
+      2,
+      1,
+      15,
+      4,
+      "IMAGE"
+    ],
+    [
+      18,
+      2,
+      2,
+      15,
+      5,
+      "MASK"
+    ],
+    [
+      19,
+      15,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      11,
+      0,
+      16,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      12,
+      0,
+      16,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      22,
+      14,
+      0,
+      16,
+      3,
+      "LATENT"
+    ],
+    [
+      23,
+      16,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      24,
+      5,
+      0,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      25,
+      17,
+      0,
+      20,
+      1,
+      "IMAGE"
+    ],
+    [
+      26,
+      16,
+      1,
+      20,
+      2,
+      "UNIVERSAL_OUTPAINT_TIME"
+    ],
+    [
+      27,
+      4,
+      0,
+      21,
+      0,
+      "CLIP"
+    ],
+    [
+      28,
+      20,
+      3,
+      21,
+      1,
+      "STRING"
+    ],
+    [
+      29,
+      21,
+      0,
+      22,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      20,
+      1,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      5,
+      0,
+      23,
+      1,
+      "VAE"
+    ],
+    [
+      32,
+      23,
+      0,
+      24,
+      0,
+      "LATENT"
+    ],
+    [
+      33,
+      20,
+      2,
+      24,
+      1,
+      "MASK"
+    ],
+    [
+      34,
+      6,
+      0,
+      25,
+      0,
+      "MODEL"
+    ],
+    [
+      35,
+      39,
+      0,
+      25,
+      1,
+      "MODEL_PATCH"
+    ],
+    [
+      36,
+      5,
+      0,
+      25,
+      2,
+      "VAE"
+    ],
+    [
+      37,
+      20,
+      1,
+      25,
+      4,
+      "IMAGE"
+    ],
+    [
+      38,
+      20,
+      2,
+      25,
+      5,
+      "MASK"
+    ],
+    [
+      39,
+      25,
+      0,
+      26,
+      0,
+      "MODEL"
+    ],
+    [
+      40,
+      21,
+      0,
+      26,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      41,
+      22,
+      0,
+      26,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      42,
+      24,
+      0,
+      26,
+      3,
+      "LATENT"
+    ],
+    [
+      43,
+      26,
+      0,
+      27,
+      0,
+      "LATENT"
+    ],
+    [
+      44,
+      5,
+      0,
+      27,
+      1,
+      "VAE"
+    ],
+    [
+      45,
+      27,
+      0,
+      30,
+      1,
+      "IMAGE"
+    ],
+    [
+      46,
+      26,
+      1,
+      30,
+      2,
+      "UNIVERSAL_OUTPAINT_TIME"
+    ],
+    [
+      47,
+      4,
+      0,
+      31,
+      0,
+      "CLIP"
+    ],
+    [
+      48,
+      30,
+      3,
+      31,
+      1,
+      "STRING"
+    ],
+    [
+      49,
+      31,
+      0,
+      32,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      50,
+      30,
+      1,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      5,
+      0,
+      33,
+      1,
+      "VAE"
+    ],
+    [
+      52,
+      33,
+      0,
+      34,
+      0,
+      "LATENT"
+    ],
+    [
+      53,
+      30,
+      2,
+      34,
+      1,
+      "MASK"
+    ],
+    [
+      54,
+      6,
+      0,
+      35,
+      0,
+      "MODEL"
+    ],
+    [
+      55,
+      39,
+      0,
+      35,
+      1,
+      "MODEL_PATCH"
+    ],
+    [
+      56,
+      5,
+      0,
+      35,
+      2,
+      "VAE"
+    ],
+    [
+      57,
+      30,
+      1,
+      35,
+      4,
+      "IMAGE"
+    ],
+    [
+      58,
+      30,
+      2,
+      35,
+      5,
+      "MASK"
+    ],
+    [
+      59,
+      35,
+      0,
+      36,
+      0,
+      "MODEL"
+    ],
+    [
+      60,
+      31,
+      0,
+      36,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      61,
+      32,
+      0,
+      36,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      62,
+      34,
+      0,
+      36,
+      3,
+      "LATENT"
+    ],
+    [
+      63,
+      36,
+      0,
+      37,
+      0,
+      "LATENT"
+    ],
+    [
+      64,
+      5,
+      0,
+      37,
+      1,
+      "VAE"
+    ],
+    [
+      65,
+      37,
+      0,
+      40,
+      2,
+      "IMAGE"
+    ],
+    [
+      66,
+      36,
+      1,
+      40,
+      3,
+      "UNIVERSAL_OUTPAINT_TIME"
+    ],
+    [
+      67,
+      40,
+      1,
+      41,
+      0,
+      "UNIVERSAL_OUTPAINT_INFO"
+    ],
+    [
+      68,
+      41,
+      0,
+      42,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      40,
+      0,
+      90,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01  /  Load Image",
+      "bounding": [
+        -15,
+        -78,
+        390,
+        514
+      ],
+      "color": "#397b80",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02  /  Image Analysis",
+      "bounding": [
+        395,
+        -78,
+        385,
+        559
+      ],
+      "color": "#51688d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03  /  Model Loading",
+      "bounding": [
+        -15,
+        542,
+        765,
+        704
+      ],
+      "color": "#397b80",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04  /  Subject Completion",
+      "bounding": [
+        1305,
+        -78,
+        1615,
+        779
+      ],
+      "color": "#51688d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05  /  Environment Extension",
+      "bounding": [
+        875,
+        752,
+        2045,
+        779
+      ],
+      "color": "#397b80",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "06  /  Seam Correction",
+      "bounding": [
+        875,
+        1582,
+        2045,
+        779
+      ],
+      "color": "#51688d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "07  /  Original Detail Restoration",
+      "bounding": [
+        3025,
+        592,
+        385,
+        244
+      ],
+      "color": "#397b80",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "08  /  Save Image",
+      "bounding": [
+        3485,
+        462,
+        670,
+        569
+      ],
+      "color": "#51688d",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "09  /  Diagnostics",
+      "bounding": [
+        3025,
+        1112,
+        1310,
+        1024
+      ],
+      "color": "#397b80",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        55,
+        110
+      ]
+    }
+  },
+  "version": 0.4
+}
