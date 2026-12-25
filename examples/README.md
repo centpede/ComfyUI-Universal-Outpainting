@@ -9,4 +9,4 @@ Use your own cleared images. Keep the three supplied seeds fixed and vary one se
 | Wide coastal view | Manual, 20% | Extend the foreground with wet sand and subtle reflections. | Horizon and texture at the lower join |
 | Exact 16:9 landscape | Original, zero space | Leave blank | All three diffusion passes should be skipped |
 
-For a deliberate test of automatic framing use one standing figure with the lower legs cut off. Select Automatic with a local vision tag and compare the reported crop level with Manual. No photographs are included.
+For a deliberate test of automatic framing use one standing figure with the lower legs cut off. Select Automatic with a local vision tag and compare the reported crop level with Manual. See the [dog comparison](../README.md#from-portrait-to-widescreen) for a visual example.

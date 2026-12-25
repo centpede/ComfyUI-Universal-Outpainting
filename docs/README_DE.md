@@ -4,6 +4,12 @@
 
 Mit diesem Workflow lässt sich ein Hochformat seitlich erweitern, ein Panorama um Himmel und Boden ergänzen oder Raum für eine angeschnittene Person schaffen. Die sechs Nodes arbeiten lokal. Die Bildanalyse über Ollama ist optional. Das Ergebnis hat immer das Format 16:9.
 
+## Vom Hochformat zum Breitbild
+
+![Links der enge Bildausschnitt eines Hundes auf dem Bett, rechts die erweiterte Szene mit beiden Vorderpfoten, Schwanz und Bett.](../examples/dog/comparison.webp)
+
+[Vorher · Originalfoto](../examples/dog/before.webp) · [Nachher · Mit KI auf 16:9 erweitert](../examples/dog/after.webp)
+
 ## Voraussetzungen und Installation
 
 Benötigt werden eine funktionierende ComfyUI-Umgebung mit Python ab 3.10, PyTorch, NumPy und Pillow ab 9.1 sowie die eingebauten Nodes ModelPatchLoader, ZImageFunControlnet und ModelSamplingAuraFlow. ComfyUI selbst kann eine neuere Python-Version verlangen.

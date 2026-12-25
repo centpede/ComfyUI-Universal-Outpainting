@@ -6,6 +6,12 @@ Intelligent, fully local 16:9 outpainting for ComfyUI with automatic scene analy
 
 [Deutsch](docs/README_DE.md) · [Installation](docs/INSTALLATION.md) · [Models](docs/MODELS.md) · [Controls](docs/USAGE.md) · [Privacy](docs/PRIVACY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
+## From portrait to widescreen
+
+![A cropped portrait of a dog on a bed beside the expanded scene showing both front paws, the tail and the rest of the bed.](examples/dog/comparison.webp)
+
+[Before · Original photo](examples/dog/before.webp) · [After · AI-expanded 16:9 image](examples/dog/after.webp)
+
 Use a vertical photograph in a landscape frame, add sky and ground to a panorama, or leave room below a cropped portrait. The workflow fits the source proportionally, generates missing areas and restores protected pixels from the scaled photo.
 
 ## First run
